@@ -24,3 +24,5 @@
 - [x] Add five-view mockup galleries and solution inquiry actions
 - [x] Add the shared page hero to the CEO profile
 - [x] Expand compliance documents with jurisdiction-aware controls and safeguards
+- [ ] Add two helpful blog articles with earlier publication dates and sitemap entries
+- [ ] Run blog/review tests, validate the site, and commit the finished changes

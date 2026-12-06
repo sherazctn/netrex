@@ -39,4 +39,22 @@ describe("scheduled blog publication dates", () => {
 
     expect(slugs.every((slug) => published.some((post) => post.slug === slug))).toBe(true);
   });
+
+  it("publishes the service-business content brief on September 30, 2026", () => {
+    expect(
+      getPostByIdOrSlug("service-business-website-content-brief-guide", new Date("2026-09-29T23:59:00Z")),
+    ).toBeUndefined();
+    expect(
+      getPostByIdOrSlug("service-business-website-content-brief-guide", new Date("2026-09-30T00:00:00Z"))?.date,
+    ).toBe("Sep 30, 2026");
+  });
+
+  it("publishes the small-business analytics guide on October 8, 2026", () => {
+    expect(
+      getPostByIdOrSlug("website-analytics-small-business-metrics", new Date("2026-10-07T23:59:00Z")),
+    ).toBeUndefined();
+    expect(
+      getPostByIdOrSlug("website-analytics-small-business-metrics", new Date("2026-10-08T00:00:00Z"))?.date,
+    ).toBe("Oct 8, 2026");
+  });
 });

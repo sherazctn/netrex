@@ -586,6 +586,80 @@ export const blogPosts: BlogPost[] = [
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=600&fit=crop",
     keywords: ["website maintenance checklist", "small business website maintenance", "website upkeep", "website backup and updates"],
   },
+  {
+    id: 43,
+    slug: "service-business-website-content-brief-guide",
+    title: "Website Content Brief for Service Businesses: A Practical Guide",
+    excerpt: "Plan pages around real customer questions, clear service details, evidence, and useful next steps before drafting website copy.",
+    content: `A clear website content brief helps a service business explain what it does before design and development begin. It gives the writer, designer, and business owner a shared reference for the audience, page purpose, evidence, and next step. The brief does not need to be complicated. It needs to capture decisions that would otherwise be guessed.
+
+## Start With the Customer and the Goal
+For each page, describe who it is for and what that person is trying to decide. A service page may need to help a visitor understand fit, process, timing, or how to request an estimate. Choose one primary action for the page and make secondary actions supportive rather than competing.
+
+## Gather Questions From Real Conversations
+List the questions your team hears during calls, proposals, and support conversations. Include concerns about price, process, requirements, delivery, and what happens after launch. These questions help shape headings and make the page useful to people who are comparing providers.
+
+## Capture the Facts Before Drafting
+- **Service scope:** what is included, what is optional, and what is not offered.
+- **Process:** the main stages, decisions, and responsibilities on both sides.
+- **Proof:** relevant examples, testimonials, credentials, or measurable outcomes you can substantiate.
+- **Practical details:** service areas, response channels, prerequisites, and ongoing support.
+- **Voice and terms:** phrases customers understand and words the business avoids.
+
+## Give Every Page a Distinct Job
+Avoid copying the same broad description across every service page. Explain the specific problem, audience, approach, and evidence for each service. Link to related services only where a visitor may reasonably need more detail. A useful page should still make sense if someone arrives directly from a search result.
+
+## Make the Brief Search and Accessibility Friendly
+Choose one clear topic for each page, then use natural language in the title, main heading, and supporting sections. Do not write repeated keyword variations for their own sake. Note meaningful images and the information their alternative text should convey. Keep essential information in text, use descriptive link labels, and include contact options that work on a phone.
+
+## Review Before Design Begins
+Ask the service owner to confirm scope, claims, names, locations, and contact details. Mark any statement that needs legal, compliance, or subject-matter review. Decide who approves the final copy and who supplies images, examples, and policy language.
+
+A short, accurate brief reduces rework and gives a website team a better starting point. NETREX can help service businesses organize page content as part of a website planning engagement, with scope and approvals agreed before production begins.`,
+    category: "Business",
+    author: "NETREX Editorial Team",
+    date: "Sep 30, 2026",
+    readTime: "7 min read",
+    image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1200&h=600&fit=crop",
+    keywords: ["website content brief", "service business website content", "service page content guide", "website copy planning"],
+  },
+  {
+    id: 44,
+    slug: "website-analytics-small-business-metrics",
+    title: "Website Analytics for Small Businesses: 8 Metrics That Guide Better Decisions",
+    excerpt: "Focus on useful traffic, page, enquiry, and performance measures that help a small team choose its next website improvement.",
+    content: `Website analytics is most useful when it helps answer a business question. A report full of numbers can create noise if nobody knows what decision it should support. Start with the actions your website should help customers complete, then choose a small set of measures and review them consistently.
+
+## Set Up Measurement Carefully
+Write down the outcomes that matter, such as a qualified enquiry, a completed booking, or a purchase. Define each event in plain language and verify it with a real test. Follow the privacy and consent requirements that apply to your visitors, and do not collect personal details that are not needed for the measurement.
+
+## Eight Measures Worth Reviewing
+1. **Visits by source:** see whether people arrive from search, referrals, campaigns, or direct visits. Compare like periods and annotate campaign changes.
+2. **Landing pages:** find the pages where visitors begin, then confirm each page answers the promise that brought them there.
+3. **Engaged visits:** use your analytics platform's definition consistently. Treat this as context, not proof that a page persuaded someone.
+4. **Key actions:** count the important events you have defined, such as form submissions or bookings, and verify that they are not duplicated.
+5. **Enquiry quality:** review whether submissions match your services and service area. Volume alone does not show whether the site is attracting suitable prospects.
+6. **Form completion:** compare starts with successful submissions when the platform supports reliable measurement. Check the form itself before assuming the page copy is the problem.
+7. **Device and browser patterns:** look for task failures on phones or specific browsers, then test the journey directly.
+8. **Page experience:** use field performance reports where available and investigate slow or unstable pages that matter to customers.
+
+## Compare Trends With Context
+Compare a consistent time window and account for seasonality, promotions, tracking changes, and outages. A rise in visits can be useful, but it does not automatically mean more qualified leads. Pair analytics with customer conversations and sales outcomes when you can do so appropriately.
+
+## Turn a Finding Into One Action
+If visitors leave a priority service page, check whether the service is clear, the page answers common questions, and the next step works. If a form has many starts but few completions, test it on a phone and review the fields and error messages. Change one meaningful issue, record the date, and compare the result later.
+
+## Keep Reports Small and Reliable
+Use a simple monthly report with the measure, its definition, the period, a short interpretation, and the next action. Review tracking after redesigns, form changes, and campaign launches. Remove events or reports that no longer support a decision.
+
+There is no universal analytics target that fits every business. A reliable baseline and a clear question are more useful than chasing a benchmark that ignores your audience, service, and sales process.`,
+    category: "Marketing",
+    author: "NETREX Editorial Team",
+    date: "Oct 8, 2026",
+    readTime: "7 min read",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=600&fit=crop",
+    keywords: ["website analytics for small business", "website performance metrics", "small business website tracking", "website conversion measurement"],
+  },
 ];
 
 
