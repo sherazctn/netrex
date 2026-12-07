@@ -26,3 +26,5 @@
 - [x] Expand compliance documents with jurisdiction-aware controls and safeguards
 - [ ] Add two helpful blog articles with earlier publication dates and sitemap entries
 - [ ] Run blog/review tests, validate the site, and commit the finished changes
+- [ ] Fix article navigation retaining its prior scroll position
+- [ ] Research and publish a new featured article dated December 7, 2026
