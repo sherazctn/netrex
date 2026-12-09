@@ -39,10 +39,11 @@ const Solutions = () => (
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5, delay: index * 0.05 }}
-              className="grid items-start gap-8 border-b border-border pb-14 last:border-0 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12"
+              className={`grid items-start gap-8 border-b border-border pb-14 last:border-0 lg:gap-12 ${index % 2 ? "lg:grid-cols-[0.88fr_1.12fr]" : "lg:grid-cols-[1.12fr_0.88fr]"}`}
             >
-              <SolutionGallery solution={solution} compact />
-              <div className="min-w-0 lg:pt-2">
+              {/* Screenshots on the left for 1st, 3rd, 5th... products and on the right for 2nd, 4th...; always on top on phones. */}
+              <div className={`min-w-0 ${index % 2 ? "lg:order-2" : ""}`}><SolutionGallery solution={solution} compact /></div>
+              <div className={`min-w-0 lg:pt-2 ${index % 2 ? "lg:order-1" : ""}`}>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">{solution.category}</span>
                   {solution.preview && <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground">Screenshots coming soon</span>}
