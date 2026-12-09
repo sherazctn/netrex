@@ -128,9 +128,9 @@ NETREX Inc builds data pipelines, warehouses and BI dashboards that bring sales,
 Included: Data audit and KPI definition; Pipelines from CRM, ads, store and ERP; Warehouse setup; Dashboards in Looker Studio, Power BI or Tableau; Forecasting models; Training for your team.
 
 ## Products (NETREX Solutions)
+- Mera Khaata (میرا کھاتا): udhaar khata with promise dates and WhatsApp reminders, expenses, budgets, trips, projects and a shop POS with stock and daily closing; English and Urdu with a voice and AI assistant; Android, iPhone, web and an admin dashboard. Built with Expo, React Native, TypeScript, Supabase, Next.js and the Claude API. https://www.netrexinc.com/solutions/mera-khaata
+- NETREX WhatsApp AI: AI assistant platform for WhatsApp Business that answers in the customer's language, qualifies leads, books meetings, opens support tickets and hands over to a person; shared inbox, any number of WhatsApp numbers, any AI model with a backup, white-label client accounts. Built with Next.js, TypeScript, Supabase and the WhatsApp Cloud API. https://www.netrexinc.com/solutions/netrex-whatsapp-ai
 - NETREX ERP: modular business management for finance, inventory and purchasing, HR, sales pipeline and management reporting, with role-based dashboards and approvals. https://www.netrexinc.com/solutions/netrex-erp
-- NETREX KHATA: accounting software for invoices, receivables, expenses, ledgers, cashflow and financial statements. https://www.netrexinc.com/solutions/netrex-khata
-- NETREX WhatsApp: shared WhatsApp team inbox, segmented campaigns, automated customer journeys and performance reporting. https://www.netrexinc.com/solutions/netrex-whatsapp
 - All products: https://www.netrexinc.com/solutions
 
 ## Free tools (no signup)

@@ -11,6 +11,10 @@ RewriteBase /
 RewriteCond %{HTTP_HOST} ^netrexinc\.com$ [NC]
 RewriteRule ^(.*)$ https://www.netrexinc.com/$1 [L,R=301]
 
+# Product pages that moved to new addresses
+RewriteRule ^solutions/netrex-khata/?$ /solutions/mera-khaata [L,R=301]
+RewriteRule ^solutions/netrex-whatsapp/?$ /solutions/netrex-whatsapp-ai [L,R=301]
+
 # The homepage is served by DirectoryIndex (pre-rendered index.html)
 RewriteRule ^$ - [L]
 

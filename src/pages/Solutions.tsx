@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, MonitorPlay, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, MonitorPlay, Sparkles } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageHero } from "@/components/layout/PageHero";
@@ -8,11 +8,12 @@ import { SEO } from "@/components/SEO";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { Button } from "@/components/ui/button";
 import { SolutionGallery } from "@/components/solutions/SolutionGallery";
+import { TechStack } from "@/components/solutions/TechStack";
 import { solutions } from "@/data/solutions";
 
 const Solutions = () => (
   <div className="min-h-screen bg-background">
-    <SEO title="Business Software Solutions | NETREX Inc" description="Explore NETREX ERP, NETREX KHATA accounting software and NETREX WhatsApp customer engagement solutions for growing businesses." canonical="https://www.netrexinc.com/solutions"
+    <SEO title="Software Products & Solutions | NETREX Inc" description="Software products built by NETREX: Mera Khaata udhaar and shop POS app, NETREX WhatsApp AI chatbot platform, and NETREX ERP for growing businesses." canonical="https://www.netrexinc.com/solutions"
       schema={{
         "@context": "https://schema.org",
         "@type": "ItemList",
@@ -28,17 +29,51 @@ const Solutions = () => (
     />
     <Header />
     <main>
-      <PageHero badge="NETREX Products" title="Solutions Built for" highlight="Real Operations" description="Purpose-built software concepts for connected operations, clearer accounting and more responsive customer engagement." />
+      <PageHero badge="NETREX Products" title="Solutions Built for" highlight="Real Operations" description="Apps and platforms we build, run and keep improving: from a bilingual ledger and shop POS to an AI assistant that sells on WhatsApp." />
       <section className="section-padding">
         <div className="container-wide space-y-12">
           {solutions.map((solution, index) => (
-            <motion.article key={solution.slug} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="grid items-center gap-8 border-b border-border pb-12 last:border-0 lg:grid-cols-[1.15fr_0.85fr]">
-              <div className={index % 2 ? "lg:order-2" : ""}><SolutionGallery solution={solution} compact /></div>
-              <div className={index % 2 ? "lg:order-1" : ""}>
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">{solution.category}</span>
-                <h2 className="mt-3 font-display text-3xl font-bold md:text-4xl">{solution.name}</h2>
-                <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">{solution.shortDescription} {solution.description}</p>
-                <div className="mt-5 flex flex-wrap gap-2">{solution.badges.map((badge) => <span key={badge} className="rounded-lg border border-border bg-secondary px-3 py-1.5 text-xs font-semibold">{badge}</span>)}</div>
+            <motion.article
+              key={solution.slug}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.5, delay: index * 0.05 }}
+              className="grid items-start gap-8 border-b border-border pb-14 last:border-0 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12"
+            >
+              <SolutionGallery solution={solution} compact />
+              <div className="min-w-0 lg:pt-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">{solution.category}</span>
+                  {solution.preview && <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground">Screenshots coming soon</span>}
+                </div>
+                <h2 className="mt-3 font-display text-3xl font-bold md:text-4xl">
+                  <Link to={`/solutions/${solution.slug}`} className="transition-colors hover:text-primary">{solution.name}</Link>
+                  {solution.subtitle && <span className="ml-3 align-middle text-xl font-semibold text-primary/80" lang="ur">{solution.subtitle}</span>}
+                </h2>
+                <p className="mt-4 leading-relaxed text-muted-foreground">{solution.shortDescription}</p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {solution.platforms.map((platform) => (
+                    <span key={platform} className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">{platform}</span>
+                  ))}
+                  {solution.badges.map((badge) => (
+                    <span key={badge} className="rounded-full border border-border bg-secondary px-3 py-1 text-xs font-semibold">{badge}</span>
+                  ))}
+                </div>
+                <ul className="mt-6 space-y-2.5">
+                  {solution.highlights.map((item) => (
+                    <li key={item} className="flex gap-2.5 text-sm text-foreground/90">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                {solution.tech.length > 0 && (
+                  <div className="mt-6">
+                    <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Built with</p>
+                    <TechStack tech={solution.tech} compact />
+                  </div>
+                )}
                 <div className="mt-7 flex flex-wrap gap-3">
                   <Button asChild><Link to={`/contact?solution=${solution.slug}`}>Get the Solution <ArrowRight /></Link></Button>
                   <Button asChild variant="outline"><Link to={`/contact?demo=${solution.slug}`}><MonitorPlay /> Request Demo</Link></Button>
