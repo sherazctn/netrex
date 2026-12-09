@@ -11,6 +11,7 @@ export interface BlogPost {
   image: string;
   featured?: boolean;
   keywords?: string[];
+  sources?: { label: string; url: string }[];
 }
 
 export const blogCategories = ["All", "Technology", "Design", "Marketing", "Business", "Case Studies", "AI & GEO"];
@@ -375,7 +376,6 @@ export const blogPosts: BlogPost[] = [
     date: "Aug 18, 2026",
     readTime: "12 min read",
     image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&h=600&fit=crop",
-    featured: true,
     keywords: ["website conversion 2026", "CRO playbook", "high converting website", "lead generation website", "conversion rate optimization"],
   },
   {
@@ -659,6 +659,66 @@ There is no universal analytics target that fits every business. A reliable base
     readTime: "7 min read",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=600&fit=crop",
     keywords: ["website analytics for small business", "website performance metrics", "small business website tracking", "website conversion measurement"],
+  },
+  {
+    id: 45,
+    slug: "ai-agent-security-checklist-business-2026",
+    title: "AI Agent Security Checklist for Businesses in 2026",
+    excerpt: "A practical guide to agent inventory, least privilege, approval gates, monitoring, and emergency controls before AI tools touch business systems.",
+    content: `AI agents are moving beyond chat replies into workflows that read documents, call services, update records, and trigger next steps. Recent December 2026 security updates from major cloud and security providers put agent discovery, access, and governance on business agendas. The practical question is simple: if an agent makes a bad move, can your team identify it, stop it, and understand what happened?
+
+## Start With an Agent Inventory
+Record every agent your team builds, buys, or enables through another service. For each one, name a business owner, technical owner, purpose, connected tools, data it can read, actions it can take, and environment where it runs. Include employee experiments and third-party products, then remove access for tools nobody owns.
+
+## Use a Separate Identity and Narrow Permissions
+Give each production agent an identity that can be traced to its owner. Allow only the specific tools and data needed for its approved task. Avoid shared administrator credentials, broad mailbox access, and long-lived keys. Store secrets in the approved secret manager and rotate or revoke them when an agent changes or is retired.
+
+## Put Approval in Front of High-Impact Actions
+Require a person to confirm payments, changes to customer or staff records, new user access, legal commitments, and messages sent externally. Define the approval amount or action type in advance. Make it clear what the agent proposes, which records it will affect, and how to reject the request.
+
+## Treat Documents and Web Pages as Untrusted Input
+An agent may read customer messages, uploaded files, web pages, or shared documents. Those sources can contain misleading instructions. Keep user content separate from trusted system rules, constrain which tools the agent can invoke, and validate important fields before an action is carried out. Never let a document silently expand the agent's permissions.
+
+## Keep an Audit Trail and a Stop Button
+Log the request, agent identity, tools called, records changed, approvals, and outcome. Keep sensitive data out of routine logs and limit access to the audit trail. Decide who can pause the workflow, revoke credentials, and notify affected teams. Test that emergency procedure before relying on it.
+
+## Test the Complete Workflow Before Expanding
+Start in a test environment with sample data. Check normal requests, missing information, denied permissions, duplicate requests, and unexpected tool responses. Review what happens when the agent is uncertain or a connected service is unavailable. Release to a small group first, monitor outcomes, and widen access only after the owner reviews the results.
+
+## A Business Launch Checklist
+- A named owner can explain why the agent exists.
+- Its identity and permissions are limited to one approved purpose.
+- Sensitive or irreversible actions require human approval.
+- Inputs, tool calls, changes, and approvals can be reviewed.
+- A tested person can pause the agent and revoke its access.
+- The team knows how to report a mistake and recover affected records.
+
+There is no single control that makes every agent safe. Begin with one low-risk workflow, define its boundaries, and add permissions only when a clear need is reviewed. NETREX can help businesses map AI workflows and the access controls they need before connecting them to live systems.`,
+    category: "AI & GEO",
+    author: "NETREX Editorial Team",
+    date: "Dec 7, 2026",
+    readTime: "8 min read",
+    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&h=600&fit=crop",
+    featured: true,
+    keywords: ["AI agent security", "how to secure AI agents", "AI agent security checklist", "agent access governance", "business AI risk controls"],
+    sources: [
+      {
+        label: "OWASP Top 10 for Agentic Applications 2026",
+        url: "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+      },
+      {
+        label: "AWS: A higher standard of security for AI agents, December 2026",
+        url: "https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/",
+      },
+      {
+        label: "Microsoft Security: December 2026 updates",
+        url: "https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/",
+      },
+      {
+        label: "Akamai: Safeguarding enterprise AI agents, December 2026",
+        url: "https://www.akamai.com/newsroom/press-release/akamai-helps-safeguard-enterprise-ai-agents-with-new-agent-security-solution",
+      },
+    ],
   },
 ];
 

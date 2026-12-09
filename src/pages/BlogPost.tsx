@@ -132,7 +132,8 @@ const BlogPost = () => {
                     .replace(/\*\*\*(.+?)\*\*\*/g, '<span class="text-gradient font-bold">$1</span>')
                     .replace(/\*\*(.+?)\*\*/g, '<strong class="text-foreground font-bold">$1</strong>')
                     .replace(/(^|[\s(])\*([^*\n]+?)\*(?=[\s.,;:!?)]|$)/g, '$1<em class="italic text-foreground/90">$2</em>');
-                return post.content.split("\n\n").map((paragraph, i) => {
+                const contentBlocks = post.content.replace(/^(## [^\n]+)\n/gm, "$1\n\n").split("\n\n");
+                return contentBlocks.map((paragraph, i) => {
                   if (paragraph.startsWith("## ")) {
                     return <h2 key={i} className="font-display text-xl md:text-2xl font-bold mt-8 mb-3 text-foreground leading-snug" dangerouslySetInnerHTML={{ __html: fmt(paragraph.replace("## ", "")) }} />;
                   }

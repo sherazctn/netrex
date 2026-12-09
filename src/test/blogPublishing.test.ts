@@ -57,4 +57,19 @@ describe("scheduled blog publication dates", () => {
       getPostByIdOrSlug("website-analytics-small-business-metrics", new Date("2026-10-08T00:00:00Z"))?.date,
     ).toBe("Oct 8, 2026");
   });
+
+  it("features the sourced AI agent security article starting December 7, 2026", () => {
+    const slug = "ai-agent-security-checklist-business-2026";
+    const beforePublication = new Date("2026-12-06T23:59:00Z");
+    const publicationDate = new Date("2026-12-07T00:00:00Z");
+
+    expect(getPostByIdOrSlug(slug, beforePublication)).toBeUndefined();
+    expect(getPostByIdOrSlug(slug, publicationDate)).toMatchObject({
+      date: "Dec 7, 2026",
+      featured: true,
+    });
+    expect(
+      getPublishedBlogPosts(publicationDate).filter((post) => post.featured).map((post) => post.slug),
+    ).toEqual([slug]);
+  });
 });
