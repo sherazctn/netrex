@@ -25,7 +25,8 @@
 - [x] Add the shared page hero to the CEO profile
 - [x] Expand compliance documents with jurisdiction-aware controls and safeguards
 - [x] Add two helpful blog articles with earlier publication dates and sitemap entries
-- [ ] Run blog/review tests, validate the site, and commit the finished changes
+- [x] Run blog/review tests, validate the site, and commit the finished changes
 - [x] Fix article navigation retaining its prior scroll position
 - [x] Research and publish a new featured article dated December 7, 2026
-- [ ] Fix shared blog heading formatting and recheck article readability
+- [x] Render and verify article source citations alongside corrected heading formatting
+- [ ] Add more than five Fiverr reviews only when the profile or API exposes them; currently only five recent excerpts are public

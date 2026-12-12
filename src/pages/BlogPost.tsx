@@ -163,6 +163,26 @@ const BlogPost = () => {
               })()}
             </article>
 
+            {post.sources && post.sources.length > 0 && (
+              <section aria-labelledby="article-sources-title" className="mt-8 border-t border-border pt-6">
+                <h2 id="article-sources-title" className="text-sm font-semibold text-foreground">Sources</h2>
+                <ul className="mt-3 space-y-2">
+                  {post.sources.map((source) => (
+                    <li key={source.url}>
+                      <a
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-primary underline-offset-4 hover:underline"
+                      >
+                        {source.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             <div className="mt-12 pt-8 border-t border-border">
               <div className="flex items-center gap-4 flex-wrap">
                 <Share2 className="h-5 w-5 text-muted-foreground" />
