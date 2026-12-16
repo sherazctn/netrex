@@ -9,6 +9,7 @@ import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { Button } from "@/components/ui/button";
 import { SolutionGallery } from "@/components/solutions/SolutionGallery";
 import { TechStack } from "@/components/solutions/TechStack";
+import { StoreButtons } from "@/components/solutions/StoreButtons";
 import { solutions } from "@/data/solutions";
 
 const Solutions = () => (
@@ -73,6 +74,12 @@ const Solutions = () => (
                   <div className="mt-6">
                     <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Built with</p>
                     <TechStack tech={solution.tech} compact />
+                  </div>
+                )}
+                {solution.downloads && (
+                  <div className="mt-6">
+                    <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Download the app</p>
+                    <StoreButtons solution={solution} />
                   </div>
                 )}
                 <div className="mt-7 flex flex-wrap gap-3">

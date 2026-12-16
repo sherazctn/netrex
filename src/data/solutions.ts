@@ -66,6 +66,8 @@ export interface Solution {
   faqs: { q: string; a: string }[];
   /** True while the product page still uses placeholder artwork. */
   preview?: boolean;
+  /** App store links. An iOS entry with no url shows the App Store button as "Coming soon". */
+  downloads?: { android?: string; ios?: { url?: string } };
 }
 
 const commonFaqs = (name: string) => [
@@ -92,6 +94,7 @@ export const solutions: Solution[] = [
       "Mera Khaata replaces the paper khata. People record what they gave and took, set promise dates and send WhatsApp reminders, track expenses, budgets, trips and big projects like a house build or a wedding. Shops run billing, stock, customer udhaar and daily closing from the same app, and an admin dashboard lets the team manage users and support.",
     badges: ["Udhaar khata", "Shop POS", "Voice AI", "WhatsApp reminders", "Face ID & passkeys"],
     platforms: ["Android", "iPhone", "Web", "Admin dashboard"],
+    downloads: { android: "https://play.google.com/store/apps/details?id=com.netrex.merakhaata", ios: {} },
     tech: ["expo", "react-native", "typescript", "supabase", "postgresql", "nextjs", "claude", "whatsapp", "vitest"],
     highlights: [
       "English and Urdu throughout, with Roman Urdu voice entries",

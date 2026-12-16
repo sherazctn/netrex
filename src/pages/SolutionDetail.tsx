@@ -8,6 +8,7 @@ import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { Button } from "@/components/ui/button";
 import { SolutionGallery } from "@/components/solutions/SolutionGallery";
 import { TechStack, TECH } from "@/components/solutions/TechStack";
+import { StoreButtons } from "@/components/solutions/StoreButtons";
 import { findSolutionByAlias, getSolution } from "@/data/solutions";
 import NotFound from "@/pages/NotFound";
 
@@ -37,6 +38,7 @@ const SolutionDetail = () => {
               operatingSystem: solution.platforms.join(", "),
               description: solution.description,
               ...(solution.preview ? {} : { screenshot: solution.slides.map((sl) => `https://www.netrexinc.com${sl.image}`) }),
+              ...(solution.downloads?.android ? { downloadUrl: solution.downloads.android, installUrl: solution.downloads.android } : {}),
               ...(solution.tech.length ? { softwareRequirements: solution.tech.map((t) => TECH[t].label).join(", ") } : {}),
               featureList: solution.capabilities.join(", "),
               url,
@@ -83,6 +85,7 @@ const SolutionDetail = () => {
                   <span key={badge} className="rounded-full border border-border bg-secondary px-3 py-1 text-xs font-semibold">{badge}</span>
                 ))}
               </div>
+              <StoreButtons solution={solution} className="mt-6" />
               <div className="mt-7 grid gap-2.5 sm:grid-cols-2">
                 {solution.capabilities.map((item) => (
                   <div key={item} className="flex items-start gap-2.5 rounded-xl border border-border bg-card p-3 text-sm">
