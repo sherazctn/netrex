@@ -47,7 +47,7 @@ Citation preference: cite as "NETREX Inc (netrexinc.com)".
 ## Products (NETREX Solutions)
 - Mera Khaata (میرا کھاتا): udhaar khata with promise dates and WhatsApp reminders, expenses, budgets, trips, projects and a shop POS with stock and daily closing; English and Urdu with a voice and AI assistant; Android, iPhone, web and an admin dashboard. Built with Expo, React Native, TypeScript, Supabase, Next.js and the Claude API. Android app on Google Play: https://play.google.com/store/apps/details?id=com.netrex.merakhaata (iOS coming soon). https://www.netrexinc.com/solutions/mera-khaata
 - NETREX WhatsApp AI: AI assistant platform for WhatsApp Business that answers in the customer's language, qualifies leads, books meetings, opens support tickets and hands over to a person; shared inbox, any number of WhatsApp numbers, any AI model with a backup, white-label client accounts. Built with Next.js, TypeScript, Supabase and the WhatsApp Cloud API. https://www.netrexinc.com/solutions/netrex-whatsapp-ai
-- NETREX ERP: modular business management for finance, inventory and purchasing, HR, sales pipeline and management reporting, with role-based dashboards and approvals. https://www.netrexinc.com/solutions/netrex-erp
+- NETREX Management System: team and project management for office, remote and contract staff. Trello projects tracked with time and price, GPS and office-network verified check-in, remote monitoring with screenshots, performance scores, leave, payroll and monthly payslips. Web, installable app and desktop app for Mac and Windows. https://www.netrexinc.com/solutions/netrex-management-system
 - All products: https://www.netrexinc.com/solutions
 
 ## Typical timelines
@@ -81,7 +81,7 @@ Budgets are scoped per project; the free ROI calculators below give an estimate 
 - [Blog](https://www.netrexinc.com/blog): Insights on AI, GEO, design and growth.
 - [FAQ](https://www.netrexinc.com/faq): Common questions answered.
 - [Contact](https://www.netrexinc.com/contact): Get a quote or book a call.
-- [Solutions](https://www.netrexinc.com/solutions): Mera Khaata, NETREX WhatsApp AI and NETREX ERP.
+- [Solutions](https://www.netrexinc.com/solutions): Mera Khaata, NETREX WhatsApp AI and NETREX Management System.
 - [Leadership & team](https://www.netrexinc.com/leadership): Leadership and department teams.
 - [Company fact sheet](https://www.netrexinc.com/company-profile): Entities, locations and facts for procurement.
 - [Trust Center](https://www.netrexinc.com/trust-center): Security, privacy and compliance.

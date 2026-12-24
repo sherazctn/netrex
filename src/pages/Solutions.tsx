@@ -14,7 +14,7 @@ import { solutions } from "@/data/solutions";
 
 const Solutions = () => (
   <div className="min-h-screen bg-background">
-    <SEO title="Software Products & Solutions | NETREX Inc" description="Software products built by NETREX: Mera Khaata udhaar and shop POS app, NETREX WhatsApp AI chatbot platform, and NETREX ERP for growing businesses." canonical="https://www.netrexinc.com/solutions"
+    <SEO title="Software Products & Solutions | NETREX Inc" description="Software products built by NETREX: Mera Khaata udhaar and shop POS app, NETREX WhatsApp AI chatbot platform, and NETREX Management System for attendance, projects and payroll." canonical="https://www.netrexinc.com/solutions"
       schema={{
         "@context": "https://schema.org",
         "@type": "ItemList",

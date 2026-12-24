@@ -2,6 +2,7 @@ import {
   siAndroid,
   siApple,
   siClaude,
+  siElectron,
   siExpo,
   siGooglegemini,
   siMeta,
@@ -10,8 +11,11 @@ import {
   siPwa,
   siReact,
   siSupabase,
+  siTailwindcss,
+  siTrello,
   siTypescript,
   siVercel,
+  siVite,
   siVitest,
   siWhatsapp,
 } from "simple-icons";
@@ -37,6 +41,10 @@ export const TECH: Record<TechKey, { label: string; icon: Icon; dark?: boolean }
   android: { label: "Android", icon: siAndroid },
   apple: { label: "iOS", icon: siApple, dark: true },
   pwa: { label: "PWA", icon: siPwa },
+  vite: { label: "Vite", icon: siVite },
+  tailwind: { label: "Tailwind CSS", icon: siTailwindcss },
+  electron: { label: "Electron", icon: siElectron },
+  trello: { label: "Trello API", icon: siTrello },
 };
 
 function Logo({ icon, dark, className }: { icon: Icon; dark?: boolean; className?: string }) {

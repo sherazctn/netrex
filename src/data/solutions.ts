@@ -1,6 +1,5 @@
 // Product catalog for /solutions and /solutions/:slug. Screenshots are real screens of each product,
 // captured from its demo workspace with sample data and framed in src/assets/solutions/.
-import placeholder from "@/assets/solutions/solution-placeholder.jpg";
 import khaataHome from "@/assets/solutions/mera-khaata-01-home.webp";
 import khaataLedger from "@/assets/solutions/mera-khaata-02-ledger.webp";
 import khaataPos from "@/assets/solutions/mera-khaata-03-pos.webp";
@@ -15,6 +14,13 @@ import waLeads from "@/assets/solutions/netrex-whatsapp-ai-04-leads.webp";
 import waTraining from "@/assets/solutions/netrex-whatsapp-ai-05-training.webp";
 import waNumbers from "@/assets/solutions/netrex-whatsapp-ai-06-numbers.webp";
 import waModels from "@/assets/solutions/netrex-whatsapp-ai-07-ai.webp";
+import tmDashboard from "@/assets/solutions/netrex-management-system-01-dashboard.webp";
+import tmProjects from "@/assets/solutions/netrex-management-system-02-projects.webp";
+import tmPerformance from "@/assets/solutions/netrex-management-system-03-performance.webp";
+import tmAttendance from "@/assets/solutions/netrex-management-system-04-attendance.webp";
+import tmMonitoring from "@/assets/solutions/netrex-management-system-05-monitoring.webp";
+import tmPayroll from "@/assets/solutions/netrex-management-system-06-payroll.webp";
+import tmEmployees from "@/assets/solutions/netrex-management-system-07-employees.webp";
 
 /** Technologies shown as logos on each product; labels and icons live in components/solutions/TechStack.tsx. */
 export type TechKey =
@@ -33,7 +39,11 @@ export type TechKey =
   | "vitest"
   | "android"
   | "apple"
-  | "pwa";
+  | "pwa"
+  | "vite"
+  | "tailwind"
+  | "electron"
+  | "trello";
 
 export interface SolutionSlide {
   title: string;
@@ -225,25 +235,73 @@ export const solutions: Solution[] = [
     ],
   },
   {
-    slug: "netrex-erp",
-    name: "NETREX ERP",
-    category: "Enterprise Operations",
-    shortDescription: "One connected workspace for finance, inventory, people, sales and operational reporting.",
-    description: "NETREX ERP is a modular business management platform designed to replace disconnected spreadsheets and tools with coordinated workflows, permissions and reporting.",
-    badges: ["Operations", "Inventory", "HR", "Finance"],
-    platforms: ["Web"],
-    tech: [],
-    preview: true,
-    highlights: ["Role-based dashboards and approvals", "Inventory, HR, sales and finance in one place", "Configured around your departments"],
-    slides: ["Executive Dashboard", "Inventory Management", "Human Resources", "Sales Pipeline", "Finance Reporting"].map((title) => ({ title, caption: "Product screenshots are being prepared.", image: placeholder })),
-    capabilities: ["Role-based dashboards", "Inventory and purchasing workflows", "Employee and resource records", "Sales pipeline visibility", "Financial and management reporting", "Configurable approvals"],
-    idealFor: ["Multi-department companies", "Growing distribution businesses", "Service organizations needing unified reporting"],
-    seoTitle: "NETREX ERP | ERP Software for Growing Businesses",
-    seoDescription: "NETREX ERP connects finance, inventory, HR, sales and reporting in one workspace with role-based dashboards and approvals. Request a demo.",
+    slug: "netrex-management-system",
+    aliases: ["netrex-erp"],
+    name: "NETREX Management System",
+    category: "Team & Project Management",
+    shortDescription:
+      "Projects, verified attendance, remote monitoring, performance and payroll for office, remote and contract teams in one system.",
+    description:
+      "NETREX Management System runs a service team from one place. Trello boards become tracked client projects with time, revisions and prices. Office staff check in by GPS geofence on the office network, remote staff check in with screen sharing and activity tracking, and every month the system turns attendance, overtime, leave and finished projects into payroll and payslips.",
+    badges: ["Trello projects", "GPS attendance", "Remote monitoring", "Payroll & payslips", "Performance scores"],
+    platforms: ["Web app", "Installable app (PWA)", "Desktop app (Mac & Windows)"],
+    tech: ["react", "vite", "tailwind", "supabase", "postgresql", "electron", "trello", "pwa", "gemini"],
+    highlights: [
+      "Office check-in verified by GPS geofence and office network",
+      "Every Trello card tracked as a client project with time and price",
+      "Payroll and payslips generated from attendance at month end",
+    ],
+    slides: [
+      { title: "Company dashboard", caption: "Projects completed, who is online, hours logged and the payroll estimate, live for every team.", image: tmDashboard },
+      { title: "Trello projects", caption: "Every Trello card becomes a tracked client project with time, revisions, prices and deadlines.", image: tmProjects },
+      { title: "Team performance", caption: "Scores from card movement, speed, deadlines and attendance, with a leaderboard per team.", image: tmPerformance },
+      { title: "Verified attendance", caption: "Office check-in by GPS geofence and office network. Remote check-in with screen sharing.", image: tmAttendance },
+      { title: "Remote monitoring", caption: "Random screenshots, activity heartbeats and online time for remote employees.", image: tmMonitoring },
+      { title: "Automatic payroll", caption: "Salaries from attendance with overtime, deductions and contractor payouts.", image: tmPayroll },
+      { title: "Employees & contracts", caption: "Office, remote and contract staff with pay, shifts, documents and Trello boards.", image: tmEmployees },
+    ],
+    capabilities: [
+      "Trello sync that turns cards into tracked client projects",
+      "GPS geofence and office-network check-in for office staff",
+      "Screen sharing, screenshots and activity tracking for remote staff",
+      "Performance scores, leaderboards and on-time delivery",
+      "Payroll with overtime, deductions and contractor payouts",
+      "Monthly payslips and summary reports",
+      "Leave requests, approvals and public holidays",
+      "Project costs: salaried staff versus contractors",
+    ],
+    featureGroups: [
+      {
+        title: "Work",
+        items: ["Trello boards linked to each employee", "Board, list, movement and client views", "Revisions, files and time per project", "Team performance and leaderboards"],
+      },
+      {
+        title: "People",
+        items: ["Office, remote and contract employees", "Verified check-in and monthly register", "Remote monitoring with screenshots", "Leave, holidays and employee documents"],
+      },
+      {
+        title: "Finance",
+        items: ["Payroll from attendance", "Contractor statements, paid and unpaid", "Month-end payslips", "Cost of every completed project"],
+      },
+    ],
+    idealFor: ["Agencies and software houses with office and remote staff", "Teams that already manage client work in Trello", "Companies paying contractors per finished project"],
+    seoTitle: "NETREX Management System | Attendance, Projects & Payroll",
+    seoDescription:
+      "Trello project tracking, GPS-verified attendance, remote monitoring, performance scores and payroll with payslips for office and remote teams. Request a demo.",
     faqs: [
-      { q: "What is NETREX ERP?", a: "NETREX ERP is a modular business management platform from NETREX Inc that brings finance, inventory and purchasing, employee records, sales pipeline and management reporting into one workspace with role-based access and approvals." },
-      { q: "Who is NETREX ERP for?", a: "Companies with several departments, distribution businesses managing stock and purchasing, and service organisations that want one source of truth for reporting instead of separate spreadsheets and tools." },
-      ...commonFaqs("NETREX ERP"),
+      {
+        q: "What is NETREX Management System?",
+        a: "NETREX Management System is team and project management software built by NETREX Inc. It tracks client projects from Trello, verifies attendance for office and remote staff, scores performance and turns attendance into payroll and payslips.",
+      },
+      {
+        q: "How is attendance verified?",
+        a: "Office employees check in within a set distance of the office by GPS and on the office network. Remote employees check in with screen sharing, and the system records activity and random screenshots during working time.",
+      },
+      {
+        q: "Does it work with Trello?",
+        a: "Yes. Each employee's Trello board is linked, and every card becomes a project with its time, revisions, deadline and price, which also feed performance scores and project costs.",
+      },
+      ...commonFaqs("NETREX Management System"),
     ],
   },
 ];
