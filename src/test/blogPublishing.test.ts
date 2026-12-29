@@ -72,4 +72,10 @@ describe("scheduled blog publication dates", () => {
       getPublishedBlogPosts(publicationDate).filter((post) => post.featured).map((post) => post.slug),
     ).toEqual([slug]);
   });
+
+  it("publishes the Wix website cost guide on January 5, 2027", () => {
+    const slug = "how-much-does-a-wix-website-cost";
+    expect(getPostByIdOrSlug(slug, new Date("2027-01-04T23:59:00Z"))).toBeUndefined();
+    expect(getPostByIdOrSlug(slug, new Date("2027-01-05T00:00:00Z"))?.date).toBe("Jan 5, 2027");
+  });
 });

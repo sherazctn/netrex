@@ -720,6 +720,82 @@ There is no single control that makes every agent safe. Begin with one low-risk 
       },
     ],
   },
+  {
+    id: 46,
+    slug: "how-much-does-a-wix-website-cost",
+    title: "How Much Does a Wix Website Cost? (The Two Bills to Expect)",
+    excerpt: "A Wix website has two bills: one to Wix and one to your designer. See what each covers, the current plan prices, and the costs people forget.",
+    content: `A Wix website has two bills. One goes to Wix for the plan that keeps your site online. The other goes to the person who designs it. In the US, the Wix part starts at $17 a month for a business site on your own domain. The design part is a separate quote.
+
+Mix the two up and a fair quote looks expensive, or a cheap one hides costs that arrive later. Here is what sits on each bill, using the prices Wix published in December 2026.
+
+## Bill One: What You Pay Wix
+Wix has a free plan, but it runs on a Wix address instead of your own domain. For a business you need one of four paid plans. These are US prices per month, before tax, when you pay for a year upfront:
+
+- **Light, $17:** your own domain and 2 GB of storage. It has no online payments.
+- **Core, $29:** the first plan that takes payments on your site, with 50 GB of storage.
+- **Business, $39:** payments plus 100 GB of storage.
+- **Business Elite, $159:** unlimited storage, for large stores.
+
+Prices change by country and Wix can update them, so check the Wix plans page before you buy.
+
+## Paying Monthly Costs More
+You can pay Wix month by month instead. On Light, Core and Business that adds $84 over a year. On Business Elite it adds $156. Core, for example, is $348 for a year paid upfront, or $432 paid monthly.
+
+Monthly billing still makes sense if you only need the site for a few months. For a site you plan to keep, yearly is cheaper and includes a free domain for the first year.
+
+## Which Plan Do You Need?
+Start with one question: will customers pay on the website?
+
+If no, Light is usually enough. It suits a tradesperson, consultant or clinic that shows its work and collects enquiries. If yes, start at Core, because Light cannot take online payments. Move to Business when you need more storage or more store features. You can upgrade later, so there is no need to buy a bigger plan just in case.
+
+## Bill Two: What You Pay Your Designer
+This bill covers the work: planning the pages, designing them, fitting them to phones, connecting forms and payments, and setting up the basics for Google. Four things move the price more than anything else:
+
+- **How many pages.** Five designed pages and twenty-five designed pages are different projects.
+- **A store or a booking system.** Products, shipping rules, calendars and payments all need setting up and testing.
+- **Who writes the words.** If you supply finished text, the job is smaller. If the designer writes it, that is extra work.
+- **What moves over from your old site.** Blog posts, products and old page addresses take time to move, and skipped redirects can cost you search traffic.
+
+A quote that names none of these is a guess. Ask for the number of pages, the number of revision rounds and what happens at handover, in writing.
+
+## Does the Designer's Price Include the Wix Plan?
+Usually not, and it is better that way. Buy the plan yourself, in your own Wix account, with your own card. Then the site, the domain and the billing belong to you, and you can change designer without asking anyone for access.
+
+This is how NETREX works. We design and build the site, and you buy the plan directly from Wix, monthly or yearly.
+
+## Three Costs People Forget
+- **The domain after year one.** The first year is free with a yearly plan. After that, Wix lists .com renewal at $21.35 a year.
+- **Business email.** An address such as hello@yourbusiness.com runs through Google Workspace, from $7 per person per month billed yearly.
+- **Card fees.** With Wix Payments in the US, each card sale costs 2.9% plus $0.30.
+
+Some apps from the Wix App Market also charge their own monthly fee. Ask your designer to list every paid app before they install it.
+
+## A First-Year Example
+Take a US service business that wants to accept deposits online, with one email address, paying yearly:
+
+- Wix Core plan: $348
+- Domain: free in the first year
+- One business email address: $84
+- Total paid to Wix in year one: $432 before tax, plus card fees on each deposit
+
+Your designer's quote comes on top of that figure. In year two the design cost is gone, but the domain renewal joins the list.
+
+## The Question to Ask Before You Sign
+When a quote arrives, ask: **which bill is this for?** A clear answer tells you whether the plan, the domain, the email and any paid apps are included, or whether they come later.
+
+If you have a quote and you are not sure what it covers, send it to NETREX. We will tell you which costs it leaves out, whether or not you choose to work with us.`,
+    category: "Business",
+    author: "NETREX Editorial Team",
+    date: "Jan 5, 2027",
+    readTime: "4 min read",
+    image: "https://www.netrexinc.com/blog/wix-website-cost-two-bills.jpg",
+    keywords: ["how much does a wix website cost", "wix website designer cost", "wix website cost per year", "wix website cost per month", "wix plans explained"],
+    sources: [
+      { label: "Wix: How much is a Wix website? (December 2026)", url: "https://www.wix.com/blog/how-much-is-a-wix-website" },
+      { label: "Wix: Premium plans", url: "https://www.wix.com/plans" },
+    ],
+  },
 ];
 
 
