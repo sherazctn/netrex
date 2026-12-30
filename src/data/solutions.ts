@@ -78,6 +78,15 @@ export interface Solution {
   preview?: boolean;
   /** App store links. An iOS entry with no url shows the App Store button as "Coming soon". */
   downloads?: { android?: string; ios?: { url?: string } };
+  /** Desktop installers. The files are built by GitHub Actions in the app's own repository and hosted next to the app. */
+  desktop?: {
+    windows: string;
+    macSilicon: string;
+    macIntel: string;
+    version: string;
+    about: string;
+    install: { name: string; steps: string[] }[];
+  };
 }
 
 const commonFaqs = (name: string) => [
@@ -245,6 +254,32 @@ export const solutions: Solution[] = [
       "NETREX Management System runs a service team from one place. Trello boards become tracked client projects with time, revisions and prices. Office staff check in by GPS geofence on the office network, remote staff check in with screen sharing and activity tracking, and every month the system turns attendance, overtime, leave and finished projects into payroll and payslips.",
     badges: ["Trello projects", "GPS attendance", "Remote monitoring", "Payroll & payslips", "Performance scores"],
     platforms: ["Web app", "Installable app (PWA)", "Desktop app (Mac & Windows)"],
+    desktop: {
+      windows: "https://netrexinc.com/tools/team/downloads/NETREX-Team-windows.exe",
+      macSilicon: "https://netrexinc.com/tools/team/downloads/NETREX-Team-mac-apple-silicon.dmg",
+      macIntel: "https://netrexinc.com/tools/team/downloads/NETREX-Team-mac-intel.dmg",
+      version: "1.0.1",
+      about:
+        "The NETREX Team app is for employees of a company that uses NETREX Management System. Sign in with the account your company gave you. While you are checked in, the app records activity and takes screenshots at random moments. It stops when you check out.",
+      install: [
+        {
+          name: "Install on Windows",
+          steps: [
+            "Open the downloaded file and follow the steps.",
+            "If Windows shows \"Windows protected your PC\", choose More info, then Run anyway. The app is not yet registered with Microsoft.",
+            "Open NETREX Team, sign in and check in. Leave the app open while you work.",
+          ],
+        },
+        {
+          name: "Install on Mac",
+          steps: [
+            "Open the downloaded file and drag NETREX Team into Applications.",
+            "Open the app once. If macOS blocks it, go to System Settings, Privacy & Security, and choose Open Anyway. The app is not yet registered with Apple.",
+            "Allow Screen Recording when macOS asks, then open the app again, sign in and check in.",
+          ],
+        },
+      ],
+    },
     tech: ["react", "vite", "tailwind", "supabase", "postgresql", "electron", "trello", "pwa", "gemini"],
     highlights: [
       "Office check-in verified by GPS geofence and office network",
@@ -296,6 +331,10 @@ export const solutions: Solution[] = [
       {
         q: "How is attendance verified?",
         a: "Office employees check in within a set distance of the office by GPS and on the office network. Remote employees check in with screen sharing, and the system records activity and random screenshots during working time.",
+      },
+      {
+        q: "Is there a desktop app for Mac and Windows?",
+        a: "Yes. The NETREX Team desktop app is available for Windows, for Macs with M1 or newer and for Intel Macs. It needs an account from a company that uses the system.",
       },
       {
         q: "Does it work with Trello?",

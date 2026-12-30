@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { SolutionGallery } from "@/components/solutions/SolutionGallery";
 import { TechStack } from "@/components/solutions/TechStack";
 import { StoreButtons } from "@/components/solutions/StoreButtons";
+import { DesktopButtons } from "@/components/solutions/DesktopDownloads";
 import { solutions } from "@/data/solutions";
 
 const Solutions = () => (
@@ -80,6 +81,15 @@ const Solutions = () => (
                   <div className="mt-6">
                     <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Download the app</p>
                     <StoreButtons solution={solution} />
+                  </div>
+                )}
+                {solution.desktop && (
+                  <div className="mt-6">
+                    <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Download the desktop app</p>
+                    <DesktopButtons solution={solution} />
+                    <p className="mt-2.5 text-sm text-muted-foreground">
+                      For employees with a NETREX account. <Link to={`/solutions/${solution.slug}#download`} className="font-medium text-primary underline-offset-4 hover:underline">How to install</Link>
+                    </p>
                   </div>
                 )}
                 <div className="mt-7 flex flex-wrap gap-3">

@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { SolutionGallery } from "@/components/solutions/SolutionGallery";
 import { TechStack, TECH } from "@/components/solutions/TechStack";
 import { StoreButtons } from "@/components/solutions/StoreButtons";
+import { DesktopButtons, DesktopSection } from "@/components/solutions/DesktopDownloads";
 import { findSolutionByAlias, getSolution } from "@/data/solutions";
 import NotFound from "@/pages/NotFound";
 
@@ -39,6 +40,7 @@ const SolutionDetail = () => {
               description: solution.description,
               ...(solution.preview ? {} : { screenshot: solution.slides.map((sl) => `https://www.netrexinc.com${sl.image}`) }),
               ...(solution.downloads?.android ? { downloadUrl: solution.downloads.android, installUrl: solution.downloads.android } : {}),
+              ...(solution.desktop ? { downloadUrl: [solution.desktop.windows, solution.desktop.macSilicon, solution.desktop.macIntel], softwareVersion: solution.desktop.version } : {}),
               ...(solution.tech.length ? { softwareRequirements: solution.tech.map((t) => TECH[t].label).join(", ") } : {}),
               featureList: solution.capabilities.join(", "),
               url,
@@ -86,6 +88,7 @@ const SolutionDetail = () => {
                 ))}
               </div>
               <StoreButtons solution={solution} className="mt-6" />
+              <DesktopButtons solution={solution} className="mt-6" />
               <div className="mt-7 grid gap-2.5 sm:grid-cols-2">
                 {solution.capabilities.map((item) => (
                   <div key={item} className="flex items-start gap-2.5 rounded-xl border border-border bg-card p-3 text-sm">
@@ -97,6 +100,7 @@ const SolutionDetail = () => {
             </div>
           </div>
         </section>
+        <DesktopSection solution={solution} />
         {solution.featureGroups && (
           <section className="border-t border-border py-16">
             <div className="container-wide">
