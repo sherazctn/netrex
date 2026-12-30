@@ -35,6 +35,10 @@ RewriteRule ^(.+)$ /$1.html [L]
 RewriteCond %{DOCUMENT_ROOT}/spa.html -f
 RewriteRule ^admin(/.*)?$ /spa.html [L]
 
+# 5b. A job opened a moment ago is not pre-rendered yet: the app shows it (200, not 404)
+RewriteCond %{DOCUMENT_ROOT}/spa.html -f
+RewriteRule ^careers/[a-z0-9-]+$ /spa.html [L]
+
 # 6. Before the first pre-rendered deploy (no spa.html yet) every route loads the app
 RewriteCond %{DOCUMENT_ROOT}/spa.html !-f
 RewriteRule ^ /index.html [L]

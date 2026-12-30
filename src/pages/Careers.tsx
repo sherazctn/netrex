@@ -6,7 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Briefcase, MapPin, Clock, ArrowRight, Search, CalendarDays, CheckCircle2, Users } from "lucide-react";
+import { Briefcase, MapPin, Clock, ArrowRight, Search, CalendarDays, CheckCircle2, Users, Banknote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -20,6 +20,7 @@ import {
   type Job,
   type JobStatus,
 } from "@/data/careersData";
+import { applyUrl, jobPosting, useLiveJobs, type LiveJob } from "@/lib/liveJobs";
 
 const ALL = "All";
 
@@ -100,6 +101,7 @@ function FilterPills({
 
 function JobRow({ job, index }: { job: Job; index: number }) {
   const isOpen = job.status === "open";
+  const live = "slug" in job ? (job as LiveJob) : null;
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
@@ -113,18 +115,27 @@ function JobRow({ job, index }: { job: Job; index: number }) {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-3 mb-2">
-            <h3 className="font-display text-lg font-bold group-hover:text-primary transition-colors">{job.title}</h3>
+            <h3 className="font-display text-lg font-bold group-hover:text-primary transition-colors">
+              {live ? <Link to={`/careers/${live.slug}`}>{job.title}</Link> : job.title}
+            </h3>
             <StatusBadge status={job.status} />
           </div>
           <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-muted-foreground">
-            <span className="flex items-center gap-1"><MapPin className="h-3.5 w-3.5" />{job.location}</span>
+            <span className="flex items-center gap-1"><MapPin className="h-3.5 w-3.5" />{live ? live.place : job.location}</span>
             <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" />{job.type}</span>
             <span className="flex items-center gap-1"><Briefcase className="h-3.5 w-3.5" />{job.department}</span>
             <span className="flex items-center gap-1"><Users className="h-3.5 w-3.5" />{job.experience}</span>
+            {live?.salary && <span className="flex items-center gap-1"><Banknote className="h-3.5 w-3.5" />{live.salary}</span>}
             <span className="flex items-center gap-1"><CalendarDays className="h-3.5 w-3.5" />Posted {formatDate(job.postedAt)}</span>
           </div>
         </div>
-        {isOpen ? (
+        {live ? (
+          <Link to={`/careers/${live.slug}`} className="flex-shrink-0">
+            <Button variant="hero" size="sm" className="group/btn">
+              See job and apply <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
+            </Button>
+          </Link>
+        ) : isOpen ? (
           <Link to="/contact" className="flex-shrink-0">
             <Button variant="hero" size="sm" className="group/btn">
               Apply Now <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
@@ -148,6 +159,13 @@ const Careers = () => {
   const [year, setYear] = useState(ALL);
   const [archiveStatus, setArchiveStatus] = useState(ALL);
 
+  // Jobs opened in the NETREX portal come first and appear by themselves.
+  const { jobs: liveJobs } = useLiveJobs();
+  const allOpen = useMemo<Job[]>(
+    () => [...liveJobs, ...openings.filter((job) => !liveJobs.some((l) => l.title === job.title))],
+    [liveJobs]
+  );
+
   const matches = (job: Job) =>
     (department === ALL || job.department === department) &&
     (location === ALL || job.location === location) &&
@@ -155,8 +173,8 @@ const Careers = () => {
     (query.trim() === "" || job.title.toLowerCase().includes(query.trim().toLowerCase()));
 
   const filteredOpen = useMemo(
-    () => openings.filter(matches),
-    [query, department, location, type]
+    () => allOpen.filter(matches),
+    [allOpen, query, department, location, type]
   );
 
   const filteredArchive = useMemo(
@@ -174,7 +192,7 @@ const Careers = () => {
 
   const careersSchema = {
     "@context": "https://schema.org",
-    "@graph": openings.map((job) => ({
+    "@graph": [...liveJobs.map((job) => jobPosting(job) as object), ...openings.map((job) => ({
       "@type": "JobPosting",
       title: job.title,
       datePosted: job.postedAt,
@@ -189,7 +207,7 @@ const Careers = () => {
         address: { "@type": "PostalAddress", addressLocality: job.location },
       },
       description: `${job.title} role in ${job.department} at NETREX INC. Experience required: ${job.experience}.`,
-    })),
+    }))],
   };
 
   return (
@@ -214,8 +232,8 @@ const Careers = () => {
           <div className="container-wide">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                { label: "Roles Posted", value: jobStats.total },
-                { label: "Open Now", value: jobStats.open },
+                { label: "Roles Posted", value: jobStats.total + liveJobs.length },
+                { label: "Open Now", value: allOpen.length },
                 { label: "Positions Filled", value: jobStats.hired },
                 { label: "Expired Listings", value: jobStats.expired },
               ].map((stat) => (
@@ -259,7 +277,7 @@ const Careers = () => {
                 <h2 className="font-display text-2xl md:text-3xl font-bold">Open Positions</h2>
                 <p className="text-muted-foreground text-sm mt-1">Applications reviewed within 5 working days.</p>
               </div>
-              <span className="text-sm text-muted-foreground">{filteredOpen.length} of {openings.length}</span>
+              <span className="text-sm text-muted-foreground">{filteredOpen.length} of {allOpen.length}</span>
             </div>
             {filteredOpen.length ? (
               <div className="space-y-4">
@@ -316,11 +334,11 @@ const Careers = () => {
             <p className="text-primary-foreground/90 max-w-2xl mx-auto mb-8">
               We review speculative applications from senior engineers, designers and AI specialists all year round.
             </p>
-            <Link to="/contact">
+            <a href={applyUrl()}>
               <Button variant="outline" size="lg" className="bg-background text-primary border-background">
                 Send Your Application <ArrowRight className="h-5 w-5" />
               </Button>
-            </Link>
+            </a>
           </div>
         </section>
       </main>

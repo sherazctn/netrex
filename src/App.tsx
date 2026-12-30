@@ -19,6 +19,7 @@ import Mission from "./pages/Mission";
 import Vision from "./pages/Vision";
 import Testimonials from "./pages/Testimonials";
 import Careers from "./pages/Careers";
+import CareerJob from "./pages/CareerJob";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import Legal from "./pages/Legal";
@@ -97,6 +98,7 @@ const App = () => (
             <Route path="/vision" element={<Vision />} />
             <Route path="/testimonials" element={<Testimonials />} />
             <Route path="/careers" element={<Careers />} />
+            <Route path="/careers/:slug" element={<CareerJob />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<TermsOfService />} />
             <Route path="/legal" element={<Legal />} />
