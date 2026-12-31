@@ -6,7 +6,6 @@ import type { Job } from "@/data/careersData";
  * A job appears here as soon as it is opened there, and leaves when it is closed.
  */
 const FEED = "https://wblenbuwgxjknmeeyltm.supabase.co/functions/v1/careers";
-const PORTAL = "https://netrexinc.com/tools/team/";
 /** Where applicants may come from; the portal shows it next to each person. */
 const SOURCES = ["indeed", "mustakbil", "olx", "linkedin", "facebook", "whatsapp"];
 
@@ -119,11 +118,48 @@ export function useLiveJobs() {
   return { jobs, state };
 }
 
-/** The form in the portal. `?from=linkedin` on the website is passed on, so the source stays known. */
-export const applyUrl = (slug?: string) => {
+/** Where the visitor came from (`?from=linkedin`), kept while they look around, so the portal can show it. */
+const visitSource = () => {
   const from = new URLSearchParams(window.location.search).get("from") ?? "";
-  return `${PORTAL}#/apply/${slug ?? "open"}?from=${SOURCES.includes(from) ? from : "site"}`;
+  try {
+    if (SOURCES.includes(from)) sessionStorage.setItem("nx-from", from);
+    return sessionStorage.getItem("nx-from") ?? "site";
+  } catch {
+    return SOURCES.includes(from) ? from : "site";
+  }
 };
+if (typeof window !== "undefined") visitSource();
+
+export interface Application {
+  slug?: string;
+  name: string;
+  email: string;
+  phone: string;
+  whatsapp: boolean;
+  city: string;
+  links: string[];
+  cover: string;
+  consent: boolean;
+  website2: string;
+  opened: number;
+  cv: File;
+}
+
+const base64 = (file: File) =>
+  new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(",")[1] ?? "");
+    reader.onerror = () => reject(new Error("Your CV could not be read. Please choose it again."));
+    reader.readAsDataURL(file);
+  });
+
+/** Sends an application to the portal. The message of an error is meant for the applicant. */
+export async function sendApplication({ cv, ...rest }: Application) {
+  const body = JSON.stringify({ action: "apply", from: visitSource(), ...rest, cv: { name: cv.name, data: await base64(cv) } });
+  const answer = await fetch(FEED, { method: "POST", headers: { "content-type": "application/json" }, body }).catch(() => null);
+  const data = (await answer?.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+  if (!answer?.ok || !data?.ok) throw new Error(data?.error ?? "This did not work. Check your internet connection and try again.");
+}
 
 const html = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 

@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Briefcase, MapPin, Clock, ArrowRight, CalendarDays, Users, Banknote } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { applyUrl, jobPosting, useLiveJobs, type LiveJob } from "@/lib/liveJobs";
+import { jobPosting, useLiveJobs, type LiveJob } from "@/lib/liveJobs";
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -104,11 +104,11 @@ const Careers = () => {
             <p className="text-primary-foreground/90 max-w-2xl mx-auto mb-8">
               Send us your CV anyway, so we can contact you when a fitting job opens.
             </p>
-            <a href={applyUrl()}>
+            <Link to="/careers/open">
               <Button variant="outline" size="lg" className="bg-background text-primary border-background">
                 Send Your Application <ArrowRight className="h-5 w-5" />
               </Button>
-            </a>
+            </Link>
           </div>
         </section>
       </main>

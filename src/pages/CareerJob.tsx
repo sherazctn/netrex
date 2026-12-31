@@ -6,7 +6,8 @@ import { SEO } from "@/components/SEO";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { Button } from "@/components/ui/button";
-import { applyUrl, jobPosting, useLiveJobs } from "@/lib/liveJobs";
+import { ApplyForm } from "@/components/careers/ApplyForm";
+import { jobPosting, useLiveJobs } from "@/lib/liveJobs";
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -31,6 +32,25 @@ const CareerJob = () => {
   const { slug = "" } = useParams();
   const { jobs, state } = useLiveJobs();
   const job = jobs.find((j) => j.slug === slug);
+
+  if (slug === "open") {
+    return (
+      <div className="min-h-screen bg-background">
+        <SEO title="Send Your CV | Careers at NETREX Inc" description="No fitting job on the list? Send NETREX your CV and we contact you when a fitting job opens." canonical="https://www.netrexinc.com/careers/open" />
+        <Header />
+        <main>
+          <PageHero badge="Careers" title="Send Us Your CV" description="No fitting job on the list? Tell us about you, and we contact you when a fitting job opens." />
+          <section className="section-padding">
+            <div className="container-wide">
+              <div className="max-w-2xl mx-auto"><ApplyForm /></div>
+            </div>
+          </section>
+        </main>
+        <Footer />
+        <WhatsAppButton />
+      </div>
+    );
+  }
 
   if (!job) {
     return (
@@ -75,7 +95,7 @@ const CareerJob = () => {
       <Header />
       <main>
         <PageHero badge="We are hiring" title={job.title} description={job.place}>
-          <a href={applyUrl(job.slug)}>
+          <a href="#apply">
             <Button variant="hero" size="lg">Apply Now <ArrowRight className="h-5 w-5" /></Button>
           </a>
         </PageHero>
@@ -86,6 +106,9 @@ const CareerJob = () => {
               <List title="What you will do" items={job.tasks} />
               <List title="What you need" items={job.skills} />
               <List title="Good to have" items={job.nice} />
+              <div id="apply" className="scroll-mt-28">
+                <ApplyForm key={job.slug} slug={job.slug} title={job.title} />
+              </div>
               <Link to="/careers" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
                 <ArrowLeft className="h-4 w-4" /> All open jobs
               </Link>
@@ -102,7 +125,7 @@ const CareerJob = () => {
                   </div>
                 ))}
               </dl>
-              <a href={applyUrl(job.slug)} className="block mt-6">
+              <a href="#apply" className="block mt-6">
                 <Button variant="hero" className="w-full">Apply Now <ArrowRight className="h-4 w-4" /></Button>
               </a>
               <p className="text-xs text-muted-foreground mt-3 text-center">Takes about two minutes. Have your CV ready.</p>
