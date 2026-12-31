@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Header } from "@/components/layout/Header";
 import { PageHero } from "@/components/layout/PageHero";
 import { SEO } from "@/components/SEO";
@@ -7,6 +8,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Briefcase, MapPin, Clock, ArrowRight, CalendarDays, Users, Banknote } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { closedJobs } from "@/data/careersData";
 import { jobPosting, useLiveJobs, type LiveJob } from "@/lib/liveJobs";
 
 const formatDate = (iso: string) =>
@@ -53,7 +55,61 @@ function JobRow({ job, index }: { job: LiveJob; index: number }) {
   );
 }
 
-/** Shows the jobs that are open in the NETREX portal, and nothing else. */
+const ALL = "All";
+const FIRST = 12;
+const departments = [ALL, ...new Set(closedJobs.map((job) => job.department))];
+
+/** Earlier positions, for information only: no apply button. */
+function ClosedPositions() {
+  const [department, setDepartment] = useState(ALL);
+  const [all, setAll] = useState(false);
+  const list = closedJobs.filter((job) => department === ALL || job.department === department);
+  const shown = all ? list : list.slice(0, FIRST);
+  return (
+    <section className="section-padding pt-0">
+      <div className="container-wide">
+        <h2 className="font-display text-2xl md:text-3xl font-bold">Closed Positions</h2>
+        <p className="text-muted-foreground text-sm mt-1 mb-6">These positions do not take applications any more.</p>
+        <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label="Department">
+          {departments.map((option) => (
+            <button
+              key={option}
+              type="button"
+              aria-pressed={department === option}
+              onClick={() => setDepartment(option)}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                department === option ? "bg-primary text-primary-foreground border-primary" : "bg-card text-foreground/80 border-border hover:border-primary/40 hover:text-primary"
+              }`}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
+        <ul className="grid md:grid-cols-2 gap-4">
+          {shown.map((job) => (
+            <li key={job.title} className="p-5 rounded-2xl bg-card border border-border">
+              <div className="flex items-start justify-between gap-3 mb-2">
+                <h3 className="font-display text-lg font-bold">{job.title}</h3>
+                <span className="flex-shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-muted text-muted-foreground">Closed</span>
+              </div>
+              <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-muted-foreground">
+                <span className="flex items-center gap-1"><Briefcase className="h-3.5 w-3.5" />{job.department}</span>
+                <span className="flex items-center gap-1"><Users className="h-3.5 w-3.5" />{job.experience}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+        {list.length > FIRST && (
+          <div className="mt-6 text-center">
+            <Button variant="outline" onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${list.length} closed positions`}</Button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/** Open jobs come from the NETREX portal, with a form. Below them the earlier, closed positions. */
 const Careers = () => {
   const { jobs, state } = useLiveJobs();
 
@@ -94,6 +150,8 @@ const Careers = () => {
             )}
           </div>
         </section>
+
+        <ClosedPositions />
 
         {/* CTA */}
         <section className="section-padding bg-primary">
