@@ -38,7 +38,7 @@ export function DesktopSection({ solution }: { solution: Solution }) {
         <h2 className="font-display text-2xl font-bold md:text-3xl">Download the desktop app</h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">{d.about}</p>
         <DesktopButtons solution={solution} className="mt-6" />
-        <p className="mt-3 text-sm text-muted-foreground">Version {d.version}. Not sure which Mac you have? Open the Apple menu and choose About This Mac: the chip is M1 or newer, or Intel.</p>
+        <p className="mt-3 text-sm text-muted-foreground">Version {d.version}, for {d.needs}. Not sure which Mac you have? Open the Apple menu and choose About This Mac: the chip is M1 or newer, or Intel.</p>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {d.install.map((os) => (
             <div key={os.name} className="rounded-2xl border border-border bg-card p-6">

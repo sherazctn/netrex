@@ -84,6 +84,7 @@ export interface Solution {
     macSilicon: string;
     macIntel: string;
     version: string;
+    needs: string;
     about: string;
     install: { name: string; steps: string[] }[];
   };
@@ -258,7 +259,8 @@ export const solutions: Solution[] = [
       windows: "https://netrexinc.com/tools/team/downloads/NETREX-Team-windows.exe",
       macSilicon: "https://netrexinc.com/tools/team/downloads/NETREX-Team-mac-apple-silicon.dmg",
       macIntel: "https://netrexinc.com/tools/team/downloads/NETREX-Team-mac-intel.dmg",
-      version: "1.0.1",
+      version: "1.1.0",
+      needs: "Windows 10 or newer, or macOS 13 or newer",
       about:
         "The NETREX Team app is for employees of a company that uses NETREX Management System. Sign in with the account your company gave you. While you are checked in, the app records activity and takes screenshots at random moments. It stops when you check out.",
       install: [
@@ -275,7 +277,7 @@ export const solutions: Solution[] = [
           steps: [
             "Open the downloaded file and drag NETREX Team into Applications.",
             "Open the app once. If macOS blocks it, go to System Settings, Privacy & Security, and choose Open Anyway. The app is not yet registered with Apple.",
-            "Allow Screen Recording when macOS asks, then open the app again, sign in and check in.",
+            "Allow Screen Recording when macOS asks, then open the app again, sign in and check in. After installing a newer version, macOS asks this once more.",
           ],
         },
       ],
