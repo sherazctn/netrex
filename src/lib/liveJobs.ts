@@ -23,6 +23,7 @@ export interface LiveJob extends Job {
   currency?: string;
   openings: number;
   remote: boolean;
+  portfolio: boolean;
 }
 
 interface FeedJob {
@@ -43,6 +44,7 @@ interface FeedJob {
   salary_min?: number | string | null;
   salary_max?: number | string | null;
   currency?: string;
+  portfolio?: boolean;
 }
 
 const departmentOf = (text: string) => {
@@ -89,6 +91,7 @@ const toJob = (j: FeedJob): LiveJob => {
     currency: j.currency ?? "PKR",
     openings: j.openings ?? 1,
     remote,
+    portfolio: !!j.portfolio,
   };
 };
 

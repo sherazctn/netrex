@@ -107,7 +107,7 @@ const CareerJob = () => {
               <List title="What you need" items={job.skills} />
               <List title="Good to have" items={job.nice} />
               <div id="apply" className="scroll-mt-28">
-                <ApplyForm key={job.slug} slug={job.slug} title={job.title} />
+                <ApplyForm key={job.slug} slug={job.slug} title={job.title} portfolio={job.portfolio} />
               </div>
               <Link to="/careers" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
                 <ArrowLeft className="h-4 w-4" /> All open jobs

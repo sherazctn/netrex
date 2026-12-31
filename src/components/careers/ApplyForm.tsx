@@ -8,7 +8,7 @@ import { sendApplication } from "@/lib/liveJobs";
 
 const CV_TYPES = /\.(pdf|docx|jpe?g|png)$/i;
 const MAX = 5 * 1024 * 1024;
-type Errors = Partial<Record<"name" | "email" | "phone" | "cv" | "consent" | "all", string>>;
+type Errors = Partial<Record<"name" | "email" | "phone" | "cv" | "link1" | "consent" | "all", string>>;
 
 const Field = ({ id, label, hint, error, children }: { id: string; label: string; hint?: string; error?: string; children: ReactNode }) => (
   <div>
@@ -21,7 +21,7 @@ const Field = ({ id, label, hint, error, children }: { id: string; label: string
 );
 
 /** The application itself. It goes straight to Careers in the NETREX portal, together with the CV. */
-export function ApplyForm({ slug, title }: { slug?: string; title?: string }) {
+export function ApplyForm({ slug, title, portfolio = false }: { slug?: string; title?: string; portfolio?: boolean }) {
   const [f, setF] = useState({ name: "", email: "", phone: "", whatsapp: true, city: "", link1: "", link2: "", cover: "", consent: false, website2: "" });
   const [cv, setCv] = useState<File | null>(null);
   const [errors, setErrors] = useState<Errors>({});
@@ -51,6 +51,7 @@ export function ApplyForm({ slug, title }: { slug?: string; title?: string }) {
     if (f.name.trim().length < 3) bad.name = "Write your full name.";
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(f.email.trim())) bad.email = "This email address is not complete.";
     if (f.phone.replace(/\D/g, "").length < 10) bad.phone = "Write your number like 0300 1234567.";
+    if (portfolio && !f.link1.trim()) bad.link1 = "Add a link to your work: Google Drive, YouTube, Instagram or Behance.";
     if (!f.consent) bad.consent = "We need your yes to look at your application.";
     setErrors(bad);
     if (Object.keys(bad).length || !cv) {
@@ -81,7 +82,7 @@ export function ApplyForm({ slug, title }: { slug?: string; title?: string }) {
     );
   }
 
-  const field = (key: "name" | "email" | "phone") => ({
+  const field = (key: "name" | "email" | "phone" | "link1") => ({
     id: `apply-${key}`, value: f[key], onChange: set(key), "aria-invalid": !!errors[key], "aria-describedby": errors[key] ? `apply-${key}-error` : undefined,
   });
 
@@ -118,7 +119,7 @@ export function ApplyForm({ slug, title }: { slug?: string; title?: string }) {
           </label>
         </div>
         <Field id="apply-city" label="City"><Input id="apply-city" value={f.city} onChange={set("city")} autoComplete="address-level2" /></Field>
-        <Field id="apply-link1" label="Portfolio or website" hint="if you have one"><Input id="apply-link1" value={f.link1} onChange={set("link1")} inputMode="url" placeholder="behance.net/you" /></Field>
+        <Field id="apply-link1" label={portfolio ? "Your portfolio" : "Portfolio or website"} hint={portfolio ? "required" : "if you have one"} error={errors.link1}><Input {...field("link1")} inputMode="url" placeholder={portfolio ? "Drive, YouTube, Instagram, Behance" : "behance.net/you"} /></Field>
         <Field id="apply-link2" label="LinkedIn or GitHub" hint="if you have one"><Input id="apply-link2" value={f.link2} onChange={set("link2")} inputMode="url" placeholder="linkedin.com/in/you" /></Field>
       </div>
       <Field id="apply-cover" label="Why this job?" hint="a few sentences are enough"><Textarea id="apply-cover" rows={4} maxLength={3000} value={f.cover} onChange={set("cover")} /></Field>
