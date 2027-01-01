@@ -7,6 +7,10 @@ DirectoryIndex index.html
 RewriteEngine On
 RewriteBase /
 
+# 0. QR codes on NETREX letters: /verify/CODE opens the public check page of the team portal
+RewriteRule ^verify/?$ https://netrexinc.com/tools/team/#/verify [L,NE,R=302]
+RewriteRule ^verify/([A-Za-z0-9-]{1,20})/?$ https://netrexinc.com/tools/team/#/verify?l=$1 [L,NE,R=302]
+
 # 1. One version of every URL: https://www.netrexinc.com
 RewriteCond %{HTTP_HOST} ^netrexinc\.com$ [NC]
 RewriteRule ^(.*)$ https://www.netrexinc.com/$1 [L,R=301]
