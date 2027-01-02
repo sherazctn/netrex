@@ -18,13 +18,13 @@ const PrivacyPolicy = () => (
         badge="Legal"
         title="Privacy"
         highlight="Policy"
-        description="Last updated: March 2026"
+        description="Last updated: January 2027"
       />
 
       <section className="section-padding">
         <div className="container-wide max-w-3xl mx-auto prose prose-lg">
           {[
-            { title: "Introduction", text: "NETREX INC (\"we\", \"us\", \"our\") operates through its global entities including NETREX FZCO (UAE), NETREX LTD (UK), NETREX LLC (USA), NETREX PTY LTD (Australia), Netrex UG (Germany), Netrex Pte. Ltd. (Singapore), and Netrex Est. (Saudi Arabia). This Privacy Policy explains how we collect, use, and protect your personal information when you visit netrexinc.com or use our services." },
+            { title: "Introduction", text: "NETREX INC (\"we\", \"us\", \"our\") operates through its global entities including NETREX LLC (USA), NETREX LTD (UK), NETREX PTY LTD (Australia), Netrex UG (Germany), Netrex Pte. Ltd. (Singapore), and Netrex Est. (Saudi Arabia). This Privacy Policy explains how we collect, use, and protect your personal information when you visit netrexinc.com or use our services." },
             { title: "Information We Collect", text: "We collect information you provide directly, such as your name, email address, phone number, company name, and project details when you fill out our contact form or request a consultation. We also automatically collect usage data including IP address, browser type, device information, pages visited, and referral source through analytics tools." },
             { title: "How We Use Your Information", text: "We use your information to: respond to inquiries and provide our services; send project updates and communications; improve our website and user experience; analyze traffic and optimize marketing efforts; comply with legal obligations across all jurisdictions we operate in. We never sell your personal data to third parties." },
             { title: "Data Security", text: "We implement industry-standard security measures including SSL/TLS encryption, secure cloud infrastructure, access controls, and regular security audits to protect your personal information. Our data handling practices comply with GDPR (EU/UK), CCPA (USA), APP (Australia), and PDPA (Singapore) requirements." },
@@ -33,7 +33,7 @@ const PrivacyPolicy = () => (
             { title: "International Data Transfers", text: "As a global company operating in 6 countries, your data may be transferred between our offices. We ensure all transfers comply with applicable data protection laws and implement appropriate safeguards including standard contractual clauses where required." },
             { title: "Your Rights", text: "Depending on your jurisdiction, you have the right to: access, correct, or delete your personal data; object to or restrict processing; data portability; withdraw consent at any time; lodge a complaint with your local data protection authority. To exercise any of these rights, contact us at info@netrexinc.com." },
             { title: "Data Retention", text: "We retain personal data only as long as necessary for the purposes outlined in this policy, or as required by law. Contact form submissions are retained for up to 24 months. Client project data is retained for the duration of the business relationship plus any legally required retention period." },
-            { title: "Contact Us", text: "If you have questions about this privacy policy or our data practices, please contact our Data Protection team at info@netrexinc.com or write to: NETREX FZCO, Office 523, Block-C, Building 9W, DAFZA, UAE." },
+            { title: "Contact Us", text: "If you have questions about this privacy policy or our data practices, please contact our Data Protection team at info@netrexinc.com or write to: NETREX LLC, 1209 Mountain Road PL NE, Ste N, Albuquerque, NM 87110, USA." },
           ].map((section, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}>
               <h2 className="font-display text-2xl font-bold mt-10 mb-4 text-foreground">{section.title}</h2>
